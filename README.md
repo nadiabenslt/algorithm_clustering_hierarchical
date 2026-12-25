@@ -44,7 +44,7 @@ Le code a été développé sur Google Colab. Importez `wdi.csv` dans la session
 En local :
 
 ```bash
-ipython untitled3.py
+ipython hierarchical_clustering.py
 ```
 
 ## Résultats produits
