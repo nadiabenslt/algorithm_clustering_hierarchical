@@ -1,35 +1,35 @@
-# Clustering hiérarchique des pays (indicateurs WDI)
+# Hierarchical Clustering of Countries (WDI Indicators)
 
-Classification ascendante hiérarchique (CAH) des pays à partir de huit indicateurs de développement de la Banque mondiale (World Development Indicators), avec une mise en évidence de la position du Maroc.
+This project groups countries using hierarchical clustering. It uses eight development indicators from the World Bank (World Development Indicators) and shows where Morocco stands.
 
-## Indicateurs utilisés
+## Indicators
 
-| Code WDI | Variable |
+| WDI Code | Variable |
 |---|---|
-| `NY.GDP.PCAP.CD` | PIB par habitant |
-| `SP.DYN.LE00.IN` | Espérance de vie |
-| `SP.DYN.IMRT.IN` | Mortalité infantile |
-| `SE.SEC.ENRR` | Scolarisation au secondaire |
-| `EG.ELC.ACCS.ZS` | Accès à l'électricité |
-| `IT.NET.USER.ZS` | Utilisateurs d'Internet |
-| `SP.DYN.TFRT.IN` | Fécondité |
-| `SP.URB.TOTL.IN.ZS` | Population urbaine |
+| `NY.GDP.PCAP.CD` | GDP per capita |
+| `SP.DYN.LE00.IN` | Life expectancy |
+| `SP.DYN.IMRT.IN` | Infant mortality |
+| `SE.SEC.ENRR` | Secondary school enrollment |
+| `EG.ELC.ACCS.ZS` | Access to electricity |
+| `IT.NET.USER.ZS` | Internet users |
+| `SP.DYN.TFRT.IN` | Fertility rate |
+| `SP.URB.TOTL.IN.ZS` | Urban population |
 
-## Méthodologie
+## Method
 
-1. **Préparation** : suppression des agrégats régionaux et de revenu, puis sélection de la valeur la plus récente disponible pour chaque indicateur.
-2. **Valeurs manquantes** : les pays avec plus de 2 valeurs manquantes sont écartés, les autres sont complétés par la médiane.
-3. **Transformation** : logarithme du PIB par habitant, puis standardisation de toutes les variables.
-4. **Comparaison** : 7 combinaisons de méthode d'agrégation et de distance, pour K de 2 à 7.
-5. **Évaluation** : silhouette, Davies-Bouldin, Calinski-Harabasz, coefficient cophénétique et taille du plus petit cluster.
-6. **Modèle retenu** : méthode de Ward, distance euclidienne, K = 3.
-7. **Visualisation** : matrice de corrélation, dendrogramme et projection par ACP (PCA).
+1. **Preparation:** remove regional and income groups, then keep the most recent value of each indicator.
+2. **Missing values:** remove countries with more than 2 missing values. For the other countries, fill the gaps with the median.
+3. **Transformation:** take the logarithm of GDP per capita, then standardize all variables.
+4. **Comparison:** test 7 combinations of linkage method and distance, with K from 2 to 7.
+5. **Evaluation:** use silhouette, Davies-Bouldin, Calinski-Harabasz, the cophenetic coefficient and the size of the smallest cluster.
+6. **Final model:** Ward method, Euclidean distance, K = 3.
+7. **Visualization:** correlation matrix, dendrogram and PCA projection.
 
-## Données
+## Data
 
-Le script attend un fichier `wdi.csv` placé dans le même dossier. Il s'obtient depuis la [base WDI](https://databank.worldbank.org/source/world-development-indicators) en exportant les huit indicateurs ci-dessus pour tous les pays.
+The script needs a file named `wdi.csv` in the same folder. You can get it from the [WDI database](https://databank.worldbank.org/source/world-development-indicators): export the eight indicators above for all countries.
 
-Le fichier doit contenir les colonnes `Country Name`, `Country Code`, `Series Code` et une colonne par année (`2022 [YR2022]`, etc.). Les valeurs manquantes sont notées `..`.
+The file must have the columns `Country Name`, `Country Code`, `Series Code` and one column per year (`2022 [YR2022]`, etc.). Missing values are written as `..`.
 
 ## Installation
 
@@ -37,32 +37,32 @@ Le fichier doit contenir les colonnes `Country Name`, `Country Code`, `Series Co
 pip install numpy pandas matplotlib scipy scikit-learn
 ```
 
-## Exécution
+## How to Run
 
-Le code a été développé sur Google Colab. Importez `wdi.csv` dans la session, puis exécutez le code.
+The code was written on Google Colab. Upload `wdi.csv` to the session, then run the code.
 
-En local :
+On your computer:
 
 ```bash
 python hierarchical_clustering.py
 ```
 
-## Résultats produits
+## Outputs
 
-- `images/dendrogramme.png` : dendrogramme obtenu avec la méthode de Ward
-- `resultats_clusters.csv` : indicateurs de chaque pays retenu et numéro de son cluster
-- Médianes des indicateurs et liste des pays par cluster
+- `images/dendrogramme.png`: dendrogram made with the Ward method
+- `resultats_clusters.csv`: indicators and cluster number for each country kept
+- Median of each indicator and list of countries in each cluster
 
-## Aperçu
+## Preview
 
-### Matrice de corrélation
-![Matrice de corrélation](images/correlation.png)
+### Correlation Matrix
+![Correlation matrix](images/correlation.png)
 
-### Dendrogramme (Ward)
-![Dendrogramme](images/dendrogramme.png)
+### Dendrogram (Ward)
+![Dendrogram](images/dendrogramme.png)
 
-### Choix du nombre de clusters
-![Silhouette et Davies-Bouldin](images/metriques.png)
+### Choosing the Number of Clusters
+![Silhouette and Davies-Bouldin](images/metriques.png)
 
-### Projection des clusters (ACP)
-![Projection des clusters](images/clusters_pca.png)
+### Cluster Projection (PCA)
+![Cluster projection](images/clusters_pca.png)
