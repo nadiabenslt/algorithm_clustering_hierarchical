@@ -108,8 +108,7 @@ plt.title("Projection des clusters")
 plt.show()
 
 print("Effectifs :", data.Cluster.value_counts().to_dict())
-display(data.groupby("Cluster").median().round(2))
+print(data.groupby("Cluster").median().round(2))
 for k, g in data.groupby("Cluster"):
     print(f"\nCluster {k} :", ", ".join(g.index))
 data.to_csv("resultats_clusters.csv")
-
