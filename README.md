@@ -34,7 +34,7 @@ Le fichier doit contenir les colonnes `Country Name`, `Country Code`, `Series Co
 ## Installation
 
 ```bash
-pip install numpy pandas matplotlib scipy scikit-learn ipython
+pip install numpy pandas matplotlib scipy scikit-learn
 ```
 
 ## Exécution
@@ -44,11 +44,25 @@ Le code a été développé sur Google Colab. Importez `wdi.csv` dans la session
 En local :
 
 ```bash
-ipython hierarchical_clustering.py
+python hierarchical_clustering.py
 ```
 
 ## Résultats produits
 
-- `dendrogramme.png` : dendrogramme obtenu avec la méthode de Ward
+- `images/dendrogramme.png` : dendrogramme obtenu avec la méthode de Ward
 - `resultats_clusters.csv` : indicateurs de chaque pays retenu et numéro de son cluster
 - Médianes des indicateurs et liste des pays par cluster
+
+## Aperçu
+
+### Matrice de corrélation
+![Matrice de corrélation](images/correlation.png)
+
+### Dendrogramme (Ward)
+![Dendrogramme](images/dendrogramme.png)
+
+### Choix du nombre de clusters
+![Silhouette et Davies-Bouldin](images/metriques.png)
+
+### Projection des clusters (ACP)
+![Projection des clusters](images/clusters_pca.png)
